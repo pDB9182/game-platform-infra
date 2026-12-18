@@ -24,7 +24,7 @@ docker compose up -d
 
 | UI | URL |
 |---|---|
-| Grafana | http://localhost:3000 |
+| Grafana | http://localhost:3001 |
 | Prometheus | http://localhost:9090 |
 | Kafka UI | http://localhost:8080 |
 | Kafka (host clients) | localhost:29092, 29093, 29094 |
