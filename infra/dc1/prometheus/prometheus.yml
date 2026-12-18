@@ -3,5 +3,27 @@ global:
 scrape_configs:
   - job_name: kafka
     static_configs: [{ targets: ["kafka-exporter:9308"], labels: { dc: dc1 } }]
+
   - job_name: redis
-    static_configs: [{ targets: ["redis-exporter:9121"], labels: { dc: dc1 } }]
+    metrics_path: /scrape
+    static_configs:
+      - targets: ["redis://redis-1:6379", "redis://redis-2:6379", "redis://redis-3:6379"]
+        labels: { dc: dc1 }
+    relabel_configs: &redis-relabel
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        regex: "redis://([^:]+):.*"
+        target_label: instance
+      - target_label: __address__
+        replacement: redis-exporter:9121
+
+  - job_name: sentinel
+    metrics_path: /scrape
+    static_configs:
+      - targets: ["redis://sentinel-1:26379", "redis://sentinel-2:26379", "redis://sentinel-3:26379"]
+        labels: { dc: dc1 }
+    relabel_configs: *redis-relabel
+
+  - job_name: redis-exporter
+    static_configs: [{ targets: ["redis-exporter:9121"] }]

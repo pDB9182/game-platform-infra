@@ -8,7 +8,7 @@ The focus is operations: failure drills, monitoring, automation, and incident re
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 | DC1: Kafka 3-broker KRaft, Redis Sentinel, Prometheus, Grafana, Loki | compose ready |
+| 1 | DC1: Kafka 3-broker KRaft, Redis Sentinel, Prometheus, Grafana, Loki | done (dashboards provisioned) |
 | 2 | C# middleware + load generator, Sentry | todo |
 | 3 | Failure drills and incident reports | todo |
 | 4 | DC2 + MirrorMaker 2 | todo |
@@ -30,6 +30,8 @@ docker compose up -d
 | Kafka (host clients) | localhost:29092, 29093, 29094 |
 | Redis master (initial) | localhost:26379 |
 | Redis Sentinel | localhost:36379 |
+
+Dashboards (Grafana > Platform folder): `Kafka - DC1`, `Redis Sentinel - DC1`.
 
 Windows setup: see [docs/setup-windows.md](docs/setup-windows.md).
 Design: see [docs/spec.md](docs/spec.md).

@@ -100,8 +100,9 @@ services:
 
   redis-exporter:
     image: oliver006/redis_exporter:latest
+    # Multi-target mode: Prometheus passes each Redis/Sentinel node via /scrape?target=
     environment:
-      REDIS_ADDR: redis://redis-1:6379
+      REDIS_ADDR: ""
 
   prometheus:
     image: prom/prometheus:v3.17.0
@@ -126,7 +127,9 @@ services:
     environment:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
-    volumes: [./grafana/provisioning:/etc/grafana/provisioning:ro]
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on: [prometheus, loki]
 
   kafka-ui:
