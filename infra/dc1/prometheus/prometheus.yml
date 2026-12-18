@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: kafka
+    static_configs: [{ targets: ["kafka-exporter:9308"], labels: { dc: dc1 } }]
+  - job_name: redis
+    static_configs: [{ targets: ["redis-exporter:9121"], labels: { dc: dc1 } }]
